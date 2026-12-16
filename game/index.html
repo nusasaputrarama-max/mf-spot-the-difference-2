@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopi Senja — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-mark" aria-hidden="true">☕</div>
+    <div>
+      <h1>Kopi Senja</h1>
+      <p id="tagline">Spot the difference · three cozy scenes</p>
+    </div>
+  </div>
+  <div id="hud" role="status" aria-label="Game status">
+    <div class="hud-box" id="hud-level"><span class="hud-label">Scene</span><strong id="level-name">1 · Café Window</strong></div>
+    <div class="hud-box" id="hud-remaining"><span class="hud-label">Still to find</span><strong id="remaining-count">8</strong></div>
+    <div class="hud-box"><span class="hud-label">Found</span><strong id="found-count">0 / 8</strong></div>
+    <div class="hud-box"><span class="hud-label">Time</span><strong id="timer">0:00</strong></div>
+    <div class="hud-box"><span class="hud-label">Score</span><strong id="score">0</strong></div>
+    <div class="hud-box"><span class="hud-label">Mistakes</span><strong id="mistakes">0</strong></div>
+  </div>
+</header>
+
+<main id="stage">
+  <section class="panel-wrap">
+    <div class="panel-tag">Original</div>
+    <div class="panel" id="panel-left" tabindex="0" aria-label="Original picture. Click a difference, or move the crosshair with arrow keys and press Enter."></div>
+  </section>
+  <div id="versus" aria-hidden="true"><span>vs</span></div>
+  <section class="panel-wrap">
+    <div class="panel-tag alt">Changed</div>
+    <div class="panel" id="panel-right" tabindex="0" aria-label="Changed picture. Click a difference, or move the crosshair with arrow keys and press Enter."></div>
+  </section>
+</main>
+
+<div id="progress-row">
+  <div id="progress-dots" aria-label="Differences found"></div>
+  <p id="message" role="status">Two pictures, a handful of quiet changes. Click either picture where they differ.</p>
+</div>
+
+<footer id="controls">
+  <button id="btn-hint" type="button">💡 Hint <span id="hint-count">(3 left)</span></button>
+  <button id="btn-restart" type="button">↺ Restart scene</button>
+  <button id="btn-next" type="button" disabled>Next scene →</button>
+  <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound on</button>
+  <p id="keys-help">Mouse: click a difference &nbsp;·&nbsp; Keys: ←↑↓→ move crosshair, Enter mark, H hint, R restart, M mute</p>
+</footer>
+
+<div id="win-overlay" hidden>
+  <div id="win-card">
+    <div id="win-stars" aria-hidden="true">★★★</div>
+    <h2 id="win-title">Scene complete!</h2>
+    <p id="win-detail"></p>
+    <button id="btn-win-next" type="button">Next scene →</button>
+  </div>
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
